@@ -1,0 +1,4 @@
+D:/aksyn2/audio_stream/build/CMakeFiles/sender.dir
+D:/aksyn2/audio_stream/build/CMakeFiles/receiver.dir
+D:/aksyn2/audio_stream/build/CMakeFiles/ALL_BUILD.dir
+D:/aksyn2/audio_stream/build/CMakeFiles/ZERO_CHECK.dir

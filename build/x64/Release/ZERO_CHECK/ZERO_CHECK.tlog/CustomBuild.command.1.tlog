@@ -1,0 +1,10 @@
+^D:\AKSYN2\AUDIO_STREAM\BUILD\CMAKEFILES\DD8656ED9BD7AA1CF9BD2F201C272D4C\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/aksyn2/audio_stream -BD:/aksyn2/audio_stream/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/aksyn2/audio_stream/build/AKSYN_AudioStream.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

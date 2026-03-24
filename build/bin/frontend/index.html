@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKSYN – Real-Time Audio Stream</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🎙</span>
+          <span class="logo-text">AKSYN</span>
+        </div>
+        <p class="tagline">Real-Time Low-Latency Audio Streaming</p>
+        <div id="status-badge" class="badge badge-idle">Idle</div>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="card controls-card">
+      <h2 class="section-title">Stream Control</h2>
+      <div class="control-row">
+        <div class="control-group">
+          <label for="sender-ip">Sender IP (Node A)</label>
+          <input id="sender-ip" type="text" value="127.0.0.1" placeholder="e.g. 192.168.1.10" />
+        </div>
+        <div class="control-group">
+          <label for="udp-port">UDP Port</label>
+          <input id="udp-port" type="number" value="9000" min="1024" max="65535" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btn-start" class="btn btn-primary" onclick="startStream()">▶ Start Streaming</button>
+        <button id="btn-stop"  class="btn btn-danger"  onclick="stopStream()" disabled>■ Stop Streaming</button>
+      </div>
+      <p id="msg" class="status-msg"></p>
+    </section>
+
+    <!-- Stats Grid -->
+    <section class="card">
+      <h2 class="section-title">Live Statistics <span id="live-dot" class="dot dot-off"></span></h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-recv">—</div>
+          <div class="stat-label">Packets Received</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-drop">—</div>
+          <div class="stat-label">Packets Dropped</div>
+        </div>
+        <div class="stat-box highlight-green">
+          <div class="stat-value" id="stat-avg-delay">—</div>
+          <div class="stat-label">Avg Delay (ms)</div>
+        </div>
+        <div class="stat-box highlight-yellow">
+          <div class="stat-value" id="stat-max-delay">—</div>
+          <div class="stat-label">Max Delay (ms)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-loss">—</div>
+          <div class="stat-label">Packet Loss %</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-jitter">—</div>
+          <div class="stat-label">Jitter (ms)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-buf">—</div>
+          <div class="stat-label">Buffer Depth (frames)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-silence">—</div>
+          <div class="stat-label">Silence Frames</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delay Budget Card -->
+    <section class="card">
+      <h2 class="section-title">Delay Budget</h2>
+      <div class="budget-row">
+        <div class="budget-item"><span>Capture</span><span>~5 ms</span></div>
+        <div class="budget-item"><span>Processing</span><span>~2 ms</span></div>
+        <div class="budget-item"><span>Network (LAN)</span><span>~10–20 ms</span></div>
+        <div class="budget-item"><span>Jitter Buffer</span><span>~20–40 ms</span></div>
+        <div class="budget-item"><span>Playback</span><span>~10 ms</span></div>
+        <div class="budget-total"><span>Target Total</span><span>&lt; 100 ms</span></div>
+      </div>
+      <div class="delay-bar-wrap">
+        <div class="delay-bar-bg">
+          <div id="delay-fill" class="delay-bar-fill" style="width:0%"></div>
+          <div class="delay-bar-limit"></div>
+        </div>
+        <div class="delay-bar-labels">
+          <span>0 ms</span><span>50 ms</span><span>100 ms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packet Loss Sparkline -->
+    <section class="card">
+      <h2 class="section-title">Delay History (last 30 samples)</h2>
+      <canvas id="sparkline" width="700" height="120"></canvas>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download-section" class="card" style="display:none;">
+      <h2 class="section-title">Download Recorded Audio</h2>
+      <p style="margin-bottom: 16px; color: var(--muted); font-size: 0.9rem;">
+        The received audio has been saved. Click below to download the WAV file.
+      </p>
+      <button class="btn btn-primary" onclick="downloadAudio()">⬇ Download received_audio.wav</button>
+    </section>
+
+    <!-- How to Run -->
+    <section class="card info-card">
+      <h2 class="section-title">How to Run</h2>
+      <ol class="instructions">
+        <li><strong>Node B (this machine):</strong> Run <code>receiver.exe [udp_port]</code> — already listening</li>
+        <li><strong>Node A (sender machine):</strong> Run <code>sender.exe &lt;receiver_ip&gt; &lt;udp_port&gt;</code></li>
+        <li>Open this dashboard at <code>http://localhost:8080</code></li>
+        <li>Stats refresh automatically every second</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      AKSYN Audio Stream &nbsp;|&nbsp; C++ / UDP / PortAudio &nbsp;|&nbsp; Target latency &lt; 100 ms
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

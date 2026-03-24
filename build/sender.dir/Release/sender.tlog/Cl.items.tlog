@@ -1,0 +1,7 @@
+D:\aksyn2\audio_stream\common\Packet.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\Packet.obj
+D:\aksyn2\audio_stream\common\Logger.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\Logger.obj
+D:\aksyn2\audio_stream\utils\time_utils.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\time_utils.obj
+D:\aksyn2\audio_stream\utils\resampler.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\resampler.obj
+D:\aksyn2\audio_stream\sender\audio_capture.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\audio_capture.obj
+D:\aksyn2\audio_stream\sender\udp_sender.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\udp_sender.obj
+D:\aksyn2\audio_stream\sender\sender.cpp;D:\aksyn2\audio_stream\build\sender.dir\Release\sender.obj
